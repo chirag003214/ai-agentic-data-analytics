@@ -1,0 +1,13 @@
+pandas
+numpy
+scikit-learn
+matplotlib
+seaborn
+
+langgraph
+langchain-community
+transformers
+accelerate
+bitsandbytes
+faiss-cpu
+sentence-transformers

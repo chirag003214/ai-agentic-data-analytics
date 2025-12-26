@@ -1,0 +1,27 @@
+name: Notebook CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+
+jobs:
+  test-notebook:
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@v3
+
+    - name: Set up Python
+      uses: actions/setup-python@v4
+      with:
+        python-version: "3.10"
+
+    - name: Install dependencies
+      run: |
+        pip install -r requirements.txt
+        pip install nbconvert
+
+    - name: Run notebook (smoke test)
+      run: |
+        jupyter nbconvert --to notebook --execute agentic_analytics.ipynb
